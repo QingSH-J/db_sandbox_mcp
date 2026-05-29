@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "db-sandbox-mcp"
+version = "0.1.0"
+description = "An MCP server for creating disposable local MariaDB sandboxes with Docker."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "db-sandbox-mcp contributors" }
+]
+keywords = ["mcp", "database", "sandbox", "docker", "mariadb"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+    "docker>=7.0.0",
+    "mcp[cli]>=1.2.0",
+    "PyMySQL>=1.1.0",
+    "sqlparse>=0.5.0",
+]
+
+[project.scripts]
+db-sandbox-mcp = "server:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = ["db_connect", "docker_manage", "server"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
